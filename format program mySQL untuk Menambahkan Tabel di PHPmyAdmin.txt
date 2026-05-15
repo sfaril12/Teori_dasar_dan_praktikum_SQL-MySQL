@@ -1,0 +1,46 @@
+6. Menambahkan Tabel
+•	Langkah:
+o	Pilih database.
+o	Di halaman utama database, pada bagian bawah, isi nama tabel baru dan jumlah kolom.
+o	Klik Go, lalu isi struktur tabel dan klik Save
+-- 1. Membuat database akademik
+CREATE DATABASE IF NOT EXISTS Dbkampus;
+USE akademik;
+
+-- 2. Membuat tabel jurusan
+CREATE TABLE jurusan (
+    id_jurusan INT AUTO_INCREMENT PRIMARY KEY,
+    nama_jurusan VARCHAR(100) NOT NULL,
+    fakultas VARCHAR(100) NOT NULL,
+    keterangan TEXT
+);
+
+-- 3. Membuat tabel dosen
+CREATE TABLE dosen (
+    id_dosen INT AUTO_INCREMENT PRIMARY KEY,
+    nama_dosen VARCHAR(100) NOT NULL,
+    nip VARCHAR(20) UNIQUE NOT NULL,
+    email VARCHAR(100),
+    no_telp VARCHAR(20),
+    id_jurusan INT,
+    FOREIGN KEY (id_jurusan) REFERENCES jurusan(id_jurusan)
+        ON DELETE SET NULL
+        ON UPDATE CASCADE
+);
+
+-- 4. Membuat tabel matakuliah
+CREATE TABLE matakuliah (
+    id_matakuliah INT AUTO_INCREMENT PRIMARY KEY,
+    kode_matakuliah VARCHAR(20) UNIQUE NOT NULL,
+    nama_matakuliah VARCHAR(100) NOT NULL,
+    sks INT NOT NULL,
+    id_jurusan INT,
+    id_dosen INT,
+    FOREIGN KEY (id_jurusan) REFERENCES jurusan(id_jurusan)
+        ON DELETE SET NULL
+        ON UPDATE CASCADE,
+    FOREIGN KEY (id_dosen) REFERENCES dosen(id_dosen)
+        ON DELETE SET NULL
+        ON UPDATE CASCADE
+);
+
